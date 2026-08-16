@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="A non-transactional prototype for transparent, conditioned civic pledges.">
+    <title>Civic Pledge Prototype</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="Civic Pledge home"><span class="brand-mark">◎</span> CIVIC PLEDGE</a>
+      <nav aria-label="Primary navigation">
+        <a href="#workflow">Workflow</a>
+        <a href="#safeguards">Safeguards</a>
+        <button class="text-button" id="reset-demo" type="button">Reset demo</button>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div>
+          <p class="eyebrow">Public-interest infrastructure · prototype</p>
+          <h1>Make the condition<br><em>visible before the money.</em></h1>
+          <p class="lede">A working model of how a contributor-intent pledge could be recorded, independently verified, and transparently resolved—without collecting a cent.</p>
+          <div class="hero-actions">
+            <a class="primary-button" href="#workflow">Explore the workflow <span>↓</span></a>
+            <a class="quiet-link" href="#safeguards">See launch gates</a>
+          </div>
+        </div>
+        <aside class="prototype-notice" aria-label="Prototype limitations">
+          <div class="notice-icon">!</div>
+          <p class="notice-title">Prototype mode</p>
+          <p>No payment collection. No wallet connection. No PAC, committee, candidate, or bank account is involved. Demo choices stay in this browser only.</p>
+        </aside>
+      </section>
+
+      <section class="stat-strip" aria-label="Prototype status">
+        <div><span>01</span><p>Policy condition is public</p></div>
+        <div><span>02</span><p>Verifier is independent</p></div>
+        <div><span>03</span><p>Resolution is pre-disclosed</p></div>
+        <div><span>00</span><p>Real dollars collected</p></div>
+      </section>
+
+      <section class="section" id="workflow">
+        <div class="section-heading">
+          <p class="eyebrow">Simulated workflow</p>
+          <h2>One clear path.<br><em>No hidden switch.</em></h2>
+          <p>Use the controls to see how an objective condition changes the record. This is a visual and interaction prototype, not an operational fundraising flow.</p>
+        </div>
+
+        <div class="workflow-grid">
+          <article class="card policy-card">
+            <div class="card-top"><span class="step">01</span><span class="status neutral">Public terms</span></div>
+            <h3>Policy commitment</h3>
+            <label for="policy-name">Public commitment</label>
+            <input id="policy-name" type="text" value="Publish an independent public ethics-audit plan">
+            <label for="verification-source">Independent verification source</label>
+            <select id="verification-source">
+              <option>Public legislative record</option>
+              <option>Official committee filing</option>
+              <option>Independent auditor report</option>
+            </select>
+            <p class="field-note">The platform cannot control or manufacture the trigger.</p>
+          </article>
+
+          <article class="card pledge-card">
+            <div class="card-top"><span class="step">02</span><span class="status neutral">Test only</span></div>
+            <h3>Contributor intent</h3>
+            <p class="supporting">Select a simulated amount. It is never charged, transferred, or shared.</p>
+            <div class="amount-options" role="group" aria-label="Simulated pledge amount">
+              <button class="amount" type="button" data-amount="25">$25</button>
+              <button class="amount active" type="button" data-amount="50">$50</button>
+              <button class="amount" type="button" data-amount="100">$100</button>
+              <button class="amount" type="button" data-amount="250">$250</button>
+            </div>
+            <div class="demo-pledge"><span>Simulated pledge</span><strong id="demo-amount">$50</strong></div>
+            <label class="checkline"><input id="terms-check" type="checkbox"> <span>I understand this is a non-binding demonstration.</span></label>
+            <button class="secondary-button" id="record-pledge" type="button" disabled>Record demo pledge</button>
+          </article>
+
+          <article class="card verification-card">
+            <div class="card-top"><span class="step">03</span><span class="status pending" id="condition-status">Awaiting check</span></div>
+            <h3>Objective condition</h3>
+            <p class="supporting">For this demonstration, the verifier reports whether the public commitment was met before the stated deadline.</p>
+            <div class="toggle-row"><span>Independent record confirms condition</span><button class="toggle" id="trigger-toggle" type="button" aria-pressed="false"><i></i><b>Not verified</b></button></div>
+            <div class="deadline"><span>Deadline</span><strong>November 3, 2026</strong></div>
+            <button class="primary-button full" id="run-check" type="button">Run simulated verification <span>→</span></button>
+          </article>
+        </div>
+      </section>
+
+      <section class="section resolution-section">
+        <div class="section-heading compact">
+          <p class="eyebrow">Public record</p>
+          <h2>Every state has a<br><em>visible consequence.</em></h2>
+        </div>
+        <div class="resolution-grid">
+          <article class="resolution-card">
+            <p class="card-label">Current simulated outcome</p>
+            <div class="outcome" id="outcome"><span class="outcome-dot"></span><strong>Awaiting independent verification</strong></div>
+            <p id="outcome-copy">No real funds exist in this prototype. A live system would require a disclosed deadline, compliant refund/default route, and authorized treasurer review.</p>
+            <div class="route-list">
+              <div><span>Condition met</span><b id="met-route">Pending required legal review</b></div>
+              <div><span>Condition not met</span><b id="unmet-route">Refund/default path disclosed before collection</b></div>
+            </div>
+          </article>
+          <article class="ledger-card" aria-live="polite">
+            <div class="ledger-heading"><div><p class="card-label">Simulated audit log</p><h3>Decision record</h3></div><span class="live-dot">Local-only</span></div>
+            <ol id="event-log" class="event-log">
+              <li><span class="log-icon">1</span><div><strong>Terms published</strong><small>Policy condition and deadline are visible before any pledge.</small></div><time>Now</time></li>
+              <li><span class="log-icon">2</span><div><strong>Demo ready</strong><small>No payment method or identifying information requested.</small></div><time>Now</time></li>
+            </ol>
+          </article>
+        </div>
+      </section>
+
+      <section class="section safeguards" id="safeguards">
+        <div class="section-heading compact">
+          <p class="eyebrow">Non-negotiable launch gates</p>
+          <h2>The demo stops<br><em>where compliance begins.</em></h2>
+        </div>
+        <div class="gate-grid">
+          <article><span>01</span><h3>Independent governance</h3><p>An authorized, conflict-free governing body and treasurer must control any live flow.</p></article>
+          <article><span>02</span><h3>Legal structure</h3><p>Required registration, reporting, contributor screening, and jurisdiction-specific counsel come before launch.</p></article>
+          <article><span>03</span><h3>Protected custody</h3><p>Licensed/authorized payment and custody design; no personal commingling, no improvised escrow.</p></article>
+          <article><span>04</span><h3>Public resolution rules</h3><p>Objective trigger, date certain, refund/default path, audit record, privacy safeguards, and dispute process.</p></article>
+        </div>
+        <p class="source-note">Federal reference point: the FEC has approved a narrow conditioned-contribution arrangement where the trigger is objective, outside the intermediary’s control, time-limited, and paired with a disclosed lawful resolution. A real policy condition requires specific legal review.</p>
+      </section>
+    </main>
+
+    <footer>
+      <p><span class="brand-mark">◎</span> Civic Pledge Prototype</p>
+      <p>Research demo · no financial activity · 2026</p>
+    </footer>
+    <script src="app.js"></script>
+  </body>
+</html>
