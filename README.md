@@ -37,4 +37,15 @@ For a federal-law example, the FEC has approved a narrow arrangement for contrib
 
 Contributions are welcome only for research, policy, design, security, and compliance documentation. Do not submit payment credentials, contributor data, candidate coordination instructions, or code intended to move funds.
 
+## Interactive prototype
+
+The repository includes a dependency-free browser prototype in `index.html`. It demonstrates the intended public workflow using only simulated values stored locally in the viewer's browser:
+
+1. Define a public policy commitment and an objective, independent verification source.
+2. Show a test pledge amount without accepting payment or collecting contributor identity.
+3. Run a simulated verification check and display a tamper-evident-style event log.
+4. Show the pre-disclosed next state: hold, refund, or route only after all launch gates are met.
+
+Open `index.html` in any modern browser. The prototype is intentionally not connected to a payment processor, wallet, bank account, PAC, candidate, or committee.
+
 This is not legal advice. Any live system must be separately reviewed for the precise jurisdiction, election type, entity structure, and payment flow.
